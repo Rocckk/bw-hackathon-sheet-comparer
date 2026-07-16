@@ -1,5 +1,6 @@
 import logging
 import json
+import base64
 import google.generativeai as genai
 from app.config import settings
 from app.models.diff import DiffResult
@@ -37,16 +38,32 @@ class GeminiAnalyzer:
     def __init__(self):
         """Initialize Gemini analyzer with API key."""
         api_key = settings.google_gemini2_flash_model_api_key
+        logger.info(f"API key from settings: {api_key[:30] if api_key else 'EMPTY'}...")
+
         if not api_key:
             logger.warning("Gemini API key not configured")
             self.enabled = False
             return
 
         try:
+            # Decode API key if it's base64-encoded
+            try:
+                decoded = base64.b64decode(api_key).decode('utf-8')
+                logger.info(f"Decoded API key: {decoded[:30]}...")
+                # If it looks like a real API key, use it
+                if decoded.startswith('AIza'):
+                    api_key = decoded
+                    logger.info("Using decoded API key")
+            except Exception as e:
+                # If decoding fails, use as-is
+                logger.info(f"Decode failed, using raw key: {e}")
+                pass
+
             genai.configure(api_key=api_key)
-            self.model = genai.GenerativeModel("gemini-1.5-flash")
+            # Use gemini-2.5-flash (more reliable and feature-rich)
+            self.model = genai.GenerativeModel("gemini-2.5-flash")
             self.enabled = True
-            logger.info("Gemini API initialized successfully")
+            logger.info("Gemini API initialized successfully (gemini-2.5-flash)")
         except Exception as e:
             logger.error(f"Failed to initialize Gemini API: {e}")
             self.enabled = False
