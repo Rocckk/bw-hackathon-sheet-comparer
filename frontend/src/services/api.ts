@@ -43,7 +43,7 @@ interface DiffStats {
 }
 
 class ApiService {
-  private client: AxiosInstance
+  client: AxiosInstance
 
   constructor() {
     this.client = axios.create({

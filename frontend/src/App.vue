@@ -41,6 +41,9 @@
       <div v-if="diffStore.hasResult" class="mt-8">
         <DiffViewer />
 
+        <!-- AI Analysis Panel -->
+        <AIAnalysisPanel />
+
         <!-- New Comparison Button -->
         <div class="mt-6 flex justify-center">
           <button
@@ -69,6 +72,7 @@ import { ref, onMounted } from 'vue'
 import { useDiffStore } from './stores/diffStore'
 import FileUploader from './components/FileUploader.vue'
 import DiffViewer from './components/DiffViewer.vue'
+import AIAnalysisPanel from './components/AIAnalysisPanel.vue'
 import { api } from './services/api'
 
 const diffStore = useDiffStore()

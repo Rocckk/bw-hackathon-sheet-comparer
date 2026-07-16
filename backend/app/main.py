@@ -5,7 +5,7 @@ import logging
 import sys
 
 from app.config import settings
-from app.routers import upload
+from app.routers import upload, ai
 
 # Configure logging
 logging.basicConfig(
@@ -45,6 +45,7 @@ app.add_middleware(
 
 # Include routers
 app.include_router(upload.router)
+app.include_router(ai.router)
 
 
 @app.get("/health")
