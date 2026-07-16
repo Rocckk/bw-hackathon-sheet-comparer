@@ -10,9 +10,9 @@ class Settings(BaseSettings):
     frontend_url: str = os.getenv("FRONTEND_URL", "http://localhost:3000")
 
     # API Keys
-    coralogix_api_key: str = os.getenv("CORALOGIX_API_KEY_MAIN", "")
-    gcp_service_account_key: str = os.getenv("GCP_VERTEX_SERVICE_ACCOUNT_KEY", "")
-    gemini_api_key: str = os.getenv("GOOGLE_GEMINI2_FLASH_MODEL_API_KEY", "")
+    coralogix_api_key: str = os.getenv("CORALOGIX_API_KEY", "")
+    gcp_vertex_service_account_key: str = os.getenv("GCP_VERTEX_SERVICE_ACCOUNT_KEY", "")
+    google_gemini2_flash_model_api_key: str = os.getenv("GOOGLE_GEMINI2_FLASH_MODEL_API_KEY", "")
 
     # File Upload Configuration
     max_file_size_mb: int = 10

@@ -5,6 +5,7 @@ import logging
 import sys
 
 from app.config import settings
+from app.routers import upload
 
 # Configure logging
 logging.basicConfig(
@@ -41,6 +42,9 @@ app.add_middleware(
     allow_headers=["*"],
     max_age=3600,
 )
+
+# Include routers
+app.include_router(upload.router)
 
 
 @app.get("/health")
@@ -85,7 +89,7 @@ if __name__ == "__main__":
 
     uvicorn.run(
         "app.main:app",
-        host="0.0.0.0",
-        port=8000,
+        host="127.0.0.1",
+        port=5555,
         reload=settings.environment == "development",
     )
